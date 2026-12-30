@@ -1,6 +1,6 @@
 # The Map Ventures website
 
-The official website of The Map Ventures (themapventures.com). It is a plain static site: one `index.html` with no build step, so anyone on the team can edit it.
+The official website of The Map Ventures (themapventures.com). It is a plain static site with no build step, so anyone on the team can edit it.
 
 ## Files
 
@@ -26,3 +26,8 @@ Save the file, commit it to GitHub, and Vercel republishes the site automaticall
 
    Use the exact values Vercel shows you, not these examples. Add them at your domain registrar and delete the old records that point to the previous host.
 4. Wait for Vercel to show the domain as **Valid**. This can take from a few minutes to a few hours.
+
+## Blog
+
+- `blog.html` is the listing page, `posts/` holds one file per article and `blog.css` holds the blog styles.
+- To add an article: copy a file in `posts/`, rename it (lowercase words joined by hyphens), and change its title, description, date, image and text. Then open `blog.html`, copy one `<a class="pc">` block, and point it to the new file.

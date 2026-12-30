@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From CAD master plan to searchable plot finder</title>
+<meta name="claude:search" content="Blog article from a GIS consultancy: From CAD master plan to searchable plot finder Most housing societies already have the drawing they need. Here is what it takes to turn it into a map that buyers can search. Long-form reading page with one lead image and links to related articles.">
+<meta name="description" content="Most housing societies already have the drawing they need. Here is what it takes to turn it into a map that buyers can search.">
+<link rel="icon" href="../images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="../index.html"><img src="../images/logo.png" alt="">The Map Ventures</a><nav aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#maps">Maps</a><a href="../index.html#process">Process</a><a href="../index.html#team">Team</a><a href="../blog.html" aria-current="page">Blog</a></nav><a class="btn pri" href="../index.html#contact">Free consultation</a></div></header>
+<main class="bmain"><article class="art"><a class="back" href="../blog.html">← All articles</a>
+<h1>From CAD master plan to searchable plot finder</h1><p class="lead">Most housing societies already have the drawing they need. Here is what it takes to turn it into a map that buyers can search.</p><span class="meta">Web mapping · 29 December 2026 · 2 min read</span>
+<figure><img src="../images/projects/housing-portal.webp" alt="The Faisal Town plot finder, built from a CAD master plan."><figcaption>The Faisal Town plot finder, built from a CAD master plan.</figcaption></figure>
+<p>A housing society’s master plan usually lives in a CAD file. It is precise, but only a few people can open it, and a buyer asking “where is plot 12 on street 4?” still has to wait for someone to find it. A plot finder answers that question in a browser.</p>
+<h2>1. Clean the drawing</h2>
+<p>CAD files are made for printing, not for searching. Plot boundaries may be loose lines that do not quite meet, and plot numbers are just text placed on top. The first job is to close every boundary into a proper polygon and remove duplicates.</p>
+<h2>2. Put it in the right place</h2>
+<p>Many drawings use local coordinates with no link to the real world. To place them on a map, we match known points such as road junctions or surveyed corners to real coordinates. Around Islamabad and Rawalpindi the usual projected system is UTM Zone 43N (EPSG:32643). Checking the result against satellite imagery quickly shows any shift or rotation.</p>
+<h2>3. Join the numbers to the plots</h2>
+<p>Each plot number is attached to the polygon it sits inside, and each plot is linked to its street and block. Errors in the original drawing appear here: missing numbers, repeated numbers, or labels sitting on a boundary. These need a person to review them.</p>
+<h2>4. Agree what a marla means</h2>
+<p>A marla is not the same size everywhere. Societies commonly use 225, 250 or 272.25 square feet. Confirm the figure before publishing any sizes, or the map will disagree with the allotment letters.</p>
+<h2>5. Build the search</h2>
+<p>People search in different ways, so a good finder accepts plot number, street, block and size in any order. It should also work well on a phone, since that is where many buyers will open it.</p>
+<h2>Keep private data private</h2>
+<p>A public map needs plot numbers, sizes and streets. It does not need owners’ names, CNICs or phone numbers. Keep those in a separate system with a login. It is also wise to state clearly that the map is a guide and not an official ownership record.</p>
+<p>You can watch the result in our <a href="../index.html#housing-portal">Faisal Town plot finder video</a>.</p>
+<div class="end"><h2>Have a project like this?</h2><p>Tell us what you need and we will suggest a sensible way to approach it.</p><a class="btn pri" href="../index.html#contact">Request a consultation</a></div>
+<nav class="more" aria-label="More articles"><h2>More articles</h2><a href="drone-or-satellite-imagery.html">Drone or satellite imagery: which does your project need?</a><a href="mapping-landslide-susceptibility.html">How landslide susceptibility maps are made</a><a href="ndvi-explained.html">NDVI explained: reading plant health from space</a></nav></article></main>
+<footer><div class="wrap"><div class="fw"><div><a class="brand" href="../index.html"><img src="../images/logo.png" alt="">The Map Ventures</a><p>Professional GIS and remote sensing services for clients in Pakistan and worldwide.</p></div><nav aria-label="Footer"><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#maps">Maps</a><a href="../index.html#process">Process</a><a href="../index.html#team">Team</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#contact">Contact</a><a href="https://www.linkedin.com/company/the-map-ventures">LinkedIn</a></nav></div><div class="fb"><span>© 2026 The Map Ventures. All rights reserved.</span><span>Islamabad, Pakistan</span></div></div></footer>
+</body>
+</html>

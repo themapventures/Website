@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDVI explained: reading plant health from space</title>
+<meta name="claude:search" content="Blog article from a GIS consultancy: NDVI explained: reading plant health from space NDVI is the most widely used index in remote sensing. It is simple to calculate and easy to misread. Long-form reading page with one lead image and links to related articles.">
+<meta name="description" content="NDVI is the most widely used index in remote sensing. It is simple to calculate and easy to misread.">
+<link rel="icon" href="../images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../blog.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="../index.html"><img src="../images/logo.png" alt="">The Map Ventures</a><nav aria-label="Main"><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#maps">Maps</a><a href="../index.html#process">Process</a><a href="../index.html#team">Team</a><a href="../blog.html" aria-current="page">Blog</a></nav><a class="btn pri" href="../index.html#contact">Free consultation</a></div></header>
+<main class="bmain"><article class="art"><a class="back" href="../blog.html">← All articles</a>
+<h1>NDVI explained: reading plant health from space</h1><p class="lead">NDVI is the most widely used index in remote sensing. It is simple to calculate and easy to misread.</p><span class="meta">Agriculture · 29 December 2026 · 2 min read</span>
+<figure><img src="../images/maps/islamabad-lulc-full.webp" alt="Our land use and land cover map of Islamabad. Vegetation indices are a common input to maps like this."><figcaption>Our land use and land cover map of Islamabad. Vegetation indices are a common input to maps like this.</figcaption></figure>
+<p>Healthy leaves absorb red light for photosynthesis and strongly reflect near-infrared light, which our eyes cannot see. Satellites record both. The Normalised Difference Vegetation Index turns that contrast into one number.</p>
+<div class="eq">NDVI = (NIR − Red) ÷ (NIR + Red)</div>
+<p>For Sentinel-2 that means bands 8 and 4. For Landsat 8 and 9 it means bands 5 and 4.</p>
+<h2>What the values mean</h2>
+<div class="scroll"><table><thead><tr><th>NDVI</th><th>Usually indicates</th></tr></thead><tbody>
+<tr><td>Below 0</td><td>Water</td></tr><tr><td>0 to 0.2</td><td>Bare soil, rock or built-up land</td></tr><tr><td>0.2 to 0.5</td><td>Sparse vegetation, grass or young crops</td></tr><tr><td>Above 0.5</td><td>Dense, green vegetation</td></tr></tbody></table></div>
+<p>These ranges are a guide, not a rule. They shift with the sensor, the season and the type of crop.</p>
+<h2>Where it helps</h2>
+<ul><li>Finding weak patches within a field while there is still time to act.</li><li>Following a crop through the season and comparing it with earlier years.</li><li>Tracking the loss of green cover as a city expands.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li><b>Comparing different seasons.</b> Wheat in February and stubble in May will look like a disaster. Compare the same time of year.</li><li><b>Ignoring cloud and haze.</b> Both lower NDVI. Mask clouds and use surface reflectance data.</li><li><b>Trusting it in dense canopy.</b> NDVI levels off when vegetation is thick. EVI often separates dense crops better.</li><li><b>Reading low NDVI as a diagnosis.</b> It shows that something is different, not whether the cause is water, pests, nutrients or a recent harvest.</li></ul>
+<p>The best results come from pairing the map with a field visit. NDVI tells you where to walk, and the field tells you why.</p>
+<div class="end"><h2>Have a project like this?</h2><p>Tell us what you need and we will suggest a sensible way to approach it.</p><a class="btn pri" href="../index.html#contact">Request a consultation</a></div>
+<nav class="more" aria-label="More articles"><h2>More articles</h2><a href="drone-or-satellite-imagery.html">Drone or satellite imagery: which does your project need?</a><a href="cad-master-plan-to-plot-finder.html">From CAD master plan to searchable plot finder</a><a href="mapping-landslide-susceptibility.html">How landslide susceptibility maps are made</a></nav></article></main>
+<footer><div class="wrap"><div class="fw"><div><a class="brand" href="../index.html"><img src="../images/logo.png" alt="">The Map Ventures</a><p>Professional GIS and remote sensing services for clients in Pakistan and worldwide.</p></div><nav aria-label="Footer"><a href="../index.html#about">About</a><a href="../index.html#services">Services</a><a href="../index.html#projects">Projects</a><a href="../index.html#maps">Maps</a><a href="../index.html#process">Process</a><a href="../index.html#team">Team</a><a href="../blog.html" aria-current="page">Blog</a><a href="../index.html#contact">Contact</a><a href="https://www.linkedin.com/company/the-map-ventures">LinkedIn</a></nav></div><div class="fb"><span>© 2026 The Map Ventures. All rights reserved.</span><span>Islamabad, Pakistan</span></div></div></footer>
+</body>
+</html>

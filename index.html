@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Map Ventures</title>
-<meta name="claude:search" content="Company website for a GIS and remote sensing consultancy based in Islamabad. The front page shows a dark night terrain drawn from glowing elevation ridgelines, then light sections for services, project case studies with screenshots, a map gallery that opens full size, the process, the team and a consultation form. Premium geospatial agency look.">
+<meta name="claude:search" content="Company website for a GIS and remote sensing consultancy based in Islamabad. White, clean design with a photo banner of a snowy mountain reflected in a lake behind a headline, 3D-stacked Landsat imagery, elevation and contour layers scanned by a satellite and a drone, and a strip of service icons over a faint contour texture, then sections for services, team profile cards with bios and LinkedIn links, project case studies with screenshots, a map gallery that opens full size, the process, the team and a consultation form. Bright, premium geospatial agency look.">
 <meta name="description" content="The Map Ventures provides GIS, remote sensing, spatial databases, web maps and geospatial dashboards from Islamabad, Pakistan.">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,13 +12,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a premium geospatial studio, quiet and confident
-   IDEA a shaded-relief DEM at night: elevation drawn as glowing ridgelines
-   PICTURE full-bleed animated ridgeline terrain with one marked peak
-   COLOUR night #0d1513, sand lines #e8dcc2, signal orange #ff6a3d, paper #f5f2ea, deep pine #1d5c4d
+   IDEA a clean survey report: white paper, fine contour texture, one large aerial photo
+   PICTURE a mountain-lake photo banner with 3D-stacked GIS layers, a satellite and a glass strip of service icons
+   COLOUR white ground, pale mint bands, deep pine, lake teal for actions
    TYPE Manrope 800 display, Manrope text
-   LAYOUT terrain fills the hero, headline in its lower left; phone: same, shorter */
-:root{color-scheme:light dark;--night:#0d1513;--sand:#e8dcc2;--sig:#ff6a3d;--bg:light-dark(#f5f2ea,#0f1816);--card:light-dark(#ffffff,#16211e);--ink:light-dark(#121a17,#eef0ea);--soft:light-dark(#56625d,#a7b3ad);--pine:light-dark(#1d5c4d,#6fc2a9);--rule:light-dark(#e2ddd0,#26332f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   LAYOUT headline left, layer stack right, service strip along the bottom; phone: stacked */
+:root{color-scheme:light;--night:#0f1b17;--sand:#e8dcc2;--sig:#0e7490;--bg:#ffffff;--alt:#f3f6f4;--card:#ffffff;--ink:#0f1b17;--soft:#5a6863;--pine:#1d5c4d;--mint:#e3efe9;--rule:#e3e8e5}
+
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -26,11 +26,13 @@ h1,h2,h3{font-weight:800;line-height:1.06;letter-spacing:-.025em;text-wrap:balan
 h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:20px;letter-spacing:-.01em}
 p{margin:0}a{color:inherit}img{max-width:100%}
 .band{padding:clamp(64px,8vw,120px) max(5vw,16px)}
+#projects,#maps,#process,#team,#contact{content-visibility:auto;contain-intrinsic-size:auto 1200px}
 .wrap{max-width:1240px;margin:0 auto}
 .lead{color:var(--soft);max-width:60ch;margin-top:16px;font-size:18px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;border:1.5px solid currentColor;font-size:15.5px;transition:transform .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn.pri{background:var(--sig);border-color:var(--sig);color:#1a0d07}
+.btn.pri{background:var(--sig);border-color:var(--sig);color:#fff;box-shadow:0 10px 22px -12px rgba(14,116,144,.7)}
+.btn.pri:hover{background:#0b5f76;border-color:#0b5f76}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -38,14 +40,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <body>
 
 <style>
-.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;color:#f3efe4}
-.top.solid{background:color-mix(in srgb,var(--night) 88%,transparent);backdrop-filter:blur(12px);border-color:rgba(232,220,194,.12)}
+.top{position:fixed;inset:0 0 auto;z-index:30;background:#fff;border-bottom:1px solid transparent;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+.top.solid{border-color:var(--rule);box-shadow:0 4px 18px -12px rgba(15,27,23,.25)}
 .top .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:18px;white-space:nowrap}
-.brand img{flex:none;width:40px;height:40px;border-radius:50%;background:#fff}
+.brand img{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--rule)}
 .top nav{display:flex;gap:2px;margin-left:auto}
-.top nav a{text-decoration:none;padding:10px 13px;border-radius:99px;font-size:15px;font-weight:500;opacity:.85}
-.top nav a:hover{opacity:1;background:rgba(232,220,194,.1)}
+.top nav a{text-decoration:none;padding:10px 13px;border-radius:99px;font-size:15px;font-weight:600;color:var(--soft)}
+.top nav a:hover{color:var(--ink);background:var(--alt)}
 .top .btn{min-height:44px;padding:0 18px;white-space:nowrap}
 @media(max-width:420px){.brand{font-size:16px;gap:8px}.brand img{width:34px;height:34px}.top .btn{padding:0 14px;font-size:14px}}
 @media(max-width:940px){.top nav{display:none}.top .btn{margin-left:auto}}
@@ -53,55 +55,68 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <header class="top" id="top">
   <div class="in">
     <a class="brand" href="#home"><img src="images/logo.png" alt="">The Map Ventures</a>
-    <nav aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#maps">Maps</a><a href="#process">Process</a><a href="#team">Team</a></nav>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#maps">Maps</a><a href="#process">Process</a><a href="#team">Team</a><a href="blog.html">Blog</a></nav>
     <a class="btn pri" href="#contact">Free consultation</a>
   </div>
 </header>
 
 <style>
-.hero{position:relative;background:var(--night);color:#f3efe4;min-height:min(100svh,900px);display:flex;align-items:flex-end;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,21,19,.82),rgba(13,21,19,.45) 45%,transparent 72%),linear-gradient(180deg,rgba(13,21,19,.55),transparent 30%,transparent 55%,rgba(13,21,19,.92));pointer-events:none}
-.hcopy{position:relative;z-index:2;width:100%;padding:120px max(5vw,16px) clamp(40px,6vw,72px)}
-.hcopy h1{font-size:clamp(42px,6.4vw,84px);max-width:13ch}
-.hcopy h1 span{color:var(--sig)}
-.hcopy .lead{color:rgba(243,239,228,.78);font-size:clamp(17px,1.6vw,20px)}
-.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hero{position:relative;overflow:hidden;min-height:min(94svh,860px);display:flex;flex-direction:column;justify-content:flex-end;color:#0f1b17;background:#cfe6f2}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .bg{object-position:55% 40%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,.72) 36%,rgba(255,255,255,.25) 50%,rgba(255,255,255,0) 58%),linear-gradient(0deg,rgba(8,24,34,.45),transparent 30%);z-index:1}
+.hin{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:120px max(5vw,16px) 40px;max-width:1340px;margin:0 auto;width:100%}
+.hin h1{font-size:clamp(38px,4.6vw,62px)}
+.tagline{font-weight:700;color:var(--pine);font-size:clamp(15px,1.3vw,17px);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.tagline span+span::before{content:"•";margin-right:14px;color:var(--sig)}
+.hin .lead{color:#33433d;font-size:clamp(17px,1.5vw,19px)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hstats{display:flex;gap:clamp(20px,3.5vw,48px);flex-wrap:wrap}
-.hstats div{border-left:1px solid rgba(232,220,194,.3);padding-left:16px}
-.hstats b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:800;line-height:1}
-.hstats span{font-size:14px;color:rgba(243,239,228,.7)}
-.peak{position:absolute;z-index:2;font-size:13px;font-weight:700;color:#f3efe4;display:flex;align-items:center;gap:8px;white-space:nowrap;pointer-events:none}
-.peak i{width:12px;height:12px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 6px rgba(255,106,61,.25)}
-@media(max-width:700px){.hero{min-height:640px}.peak{display:none}}
+.cta .btn:not(.pri){color:var(--ink);background:rgba(255,255,255,.85);border-color:rgba(15,27,23,.15)}
+.stack{position:relative;width:100%;max-width:600px;justify-self:end;aspect-ratio:1/1.1;perspective:1500px}
+.layer{position:absolute;left:13%;width:64%;aspect-ratio:16/10;border-radius:6px;overflow:hidden;transform:rotateX(57deg) rotateZ(-35deg);box-shadow:0 26px 40px -22px rgba(5,25,40,.55);outline:1px solid rgba(255,255,255,.7);outline-offset:-1px}
+.layer img{width:100%;height:100%;object-fit:cover;display:block}
+.cn{position:absolute;width:1px;height:1px}
+.layer.l1{top:58%}.layer.l2{top:40%}.layer.l3{top:22%}
+.ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.sat{position:absolute;z-index:4;width:36%;max-width:220px;height:auto;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(6,32,47,.35))}
+.drone{position:absolute;z-index:4;width:34%;max-width:200px;height:auto;pointer-events:none;filter:drop-shadow(0 16px 16px rgba(6,32,47,.35))}
+.strip{position:relative;z-index:2;margin:0 max(5vw,16px) clamp(20px,3vw,36px);background:rgba(10,30,40,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));color:#fff}
+.strip a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px;text-decoration:none;text-align:center;font-weight:700;font-size:14.5px;line-height:1.3}
+.strip a+a{border-left:1px solid rgba(255,255,255,.22)}
+.strip a:hover{background:rgba(255,255,255,.08)}
+.strip svg{width:38px;height:38px}
+@media(max-width:1000px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.strip a:nth-child(4){border-left:0}.strip a:nth-child(n+4){border-top:1px solid rgba(255,255,255,.22)}}
+@media(max-width:860px){.hin{grid-template-columns:minmax(0,1fr)}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.55) 55%,rgba(255,255,255,0))}.stack{justify-self:center;max-width:520px}}
+@media(max-width:520px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip a:nth-child(odd){border-left:0}.strip a:nth-child(n+3){border-top:1px solid rgba(255,255,255,.22)}.strip a:nth-child(4){border-left:1px solid rgba(255,255,255,.22)}}
 </style>
 <section class="hero" id="home">
-  <canvas id="terrain" aria-hidden="true"></canvas>
-  <div class="peak" id="peak"><i></i>Balakot valley · 34.55° N</div>
-  <div class="hcopy wrap">
-    <div class="hrow">
-      <div>
-        <h1>Spatial intelligence for a changing landscape</h1>
-        <p class="lead">GIS and remote sensing that turns scattered spatial data into clear maps, live dashboards and confident decisions.</p>
-        <div class="cta"><a class="btn pri" href="#contact">Request a consultation →</a><a class="btn" href="#projects">Explore our work</a></div>
-      </div>
-      <div class="hstats">
-        <div><b>30+</b><span>projects delivered</span></div>
-        <div><b>100+</b><span>maps produced</span></div>
-        <div><b>95%</b><span>client satisfaction</span></div>
-      </div>
+  <img class="bg" src="images/hero-bg.webp" srcset="images/hero-bg-sm.webp 1200w, images/hero-bg.webp 2400w" sizes="100vw" alt="" fetchpriority="high">
+  <div class="hin">
+    <div>
+      <p class="tagline"><span>Mapping</span><span>Analysing</span><span>Innovating</span></p>
+      <h1>Spatial intelligence for a sustainable tomorrow</h1>
+      <p class="lead">GIS, remote sensing and drone mapping that turn scattered spatial data into clear maps, live dashboards and confident decisions.</p>
+      <div class="cta"><a class="btn pri" href="#contact">Request a consultation →</a><a class="btn" href="#projects">Explore our work</a></div>
+    </div>
+    <div class="stack" aria-label="Stacked GIS layers from our projects">
+      <svg class="ov" id="ov" aria-hidden="true"></svg>
+      <img class="sat" src="images/satellite.webp" alt="" width="520" height="498">
+      <img class="drone" src="images/drone.webp" alt="" width="560" height="261">
+      <div class="layer l1"><img src="images/layer-hyd.webp" alt="Hydrology layer with contours and streams"></div>
+      <div class="layer l2"><img src="images/layer-dem.webp" alt="Digital elevation model layer"></div>
+      <div class="layer l3"><img src="images/layer-landsat.webp" alt="Landsat satellite image of river meanders"><i class="cn" style="left:0;top:0"></i><i class="cn" style="right:0;top:0"></i><i class="cn" style="right:0;bottom:0"></i><i class="cn" style="left:0;bottom:0"></i></div>
     </div>
   </div>
+  <nav class="strip" aria-label="Our services">
+    <a href="#services"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 36s-11-10-11-19a11 11 0 0 1 22 0c0 9-11 19-11 19z"/><circle cx="20" cy="17" r="4"/></svg>GIS and geospatial analysis</a>
+    <a href="#services"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14l12 12M10 18l8-8 4 4-8 8zM22 30l8-8 4 4-8 8z" transform="translate(-2 -2)"/><path d="M8 30c0 2 2 4 4 4M4 30c0 4.5 3.5 8 8 8"/></svg>Remote sensing</a>
+    <a href="#services"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="17" width="10" height="6" rx="2"/><path d="M15 19l-7-5M25 19l7-5M15 21l-7 5M25 21l7 5"/><ellipse cx="7" cy="13" rx="5" ry="1.5"/><ellipse cx="33" cy="13" rx="5" ry="1.5"/><ellipse cx="7" cy="27" rx="5" ry="1.5"/><ellipse cx="33" cy="27" rx="5" ry="1.5"/></svg>Drone mapping and surveys</a>
+    <a href="#services"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="9" rx="12" ry="4"/><path d="M8 9v22c0 2.2 5.4 4 12 4s12-1.8 12-4V9M8 20c0 2.2 5.4 4 12 4s12-1.8 12-4"/></svg>Spatial databases</a>
+    <a href="#services"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="32" height="22" rx="2"/><path d="M14 35h12M20 29v6"/><path d="M11 23v-4M17 23v-8M23 23v-6M29 23v-11"/></svg>Web maps and dashboards</a>
+    <a href="#services"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35c-6 0-10-5-10-11 0-9 10-14 20-16 0 10-2 27-10 27z"/><path d="M14 30c3-6 7-10 12-14"/></svg>Climate and environment</a>
+  </nav>
 </section>
 
-<style>
-.ticker{background:var(--night);color:rgba(243,239,228,.75);border-top:1px solid rgba(232,220,194,.12);overflow:hidden;padding:18px 0}
-.track{display:flex;gap:48px;width:max-content;animation:tick 40s linear infinite;font-weight:700;font-size:15px;white-space:nowrap}
-.track span::before{content:"◆";color:var(--sig);margin-right:14px;font-size:10px;vertical-align:2px}
-@keyframes tick{to{transform:translateX(-50%)}}
-</style>
-<div class="ticker" aria-label="Tools we use"><div class="track" id="track"></div></div>
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -112,7 +127,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .vs .arr{color:var(--sig);font-weight:800;text-align:center}
 .vs .new{font-weight:700}
 .figs{display:grid;gap:16px}
-.fg{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.fg{background:var(--alt);border-color:transparent!important;border:1px solid var(--rule);border-radius:20px;padding:26px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
 .fg b{font-size:clamp(36px,4vw,48px);font-weight:800;color:var(--pine);line-height:1;white-space:nowrap}
 .fg span{color:var(--soft);font-size:15.5px}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
@@ -138,17 +153,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 
 <style>
-.svc{background:var(--night);color:#f3efe4}
-.svc .lead{color:rgba(243,239,228,.72)}
-.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:48px;background:rgba(232,220,194,.14);border:1px solid rgba(232,220,194,.14);border-radius:22px;overflow:hidden}
-.sc{background:var(--night);padding:32px 30px 30px;display:flex;flex-direction:column;gap:12px;transition:background .3s}
-.sc:hover{background:#13201c}
+.svc{background:var(--alt);color:var(--ink)}
+
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.sc{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:30px 28px 28px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s}
+.sc:hover{border-color:var(--pine)}
 .sc svg{width:46px;height:46px}
-.sc p{color:rgba(243,239,228,.7);font-size:15.5px}
-.sc .tg{margin-top:auto;padding-top:10px;font-size:13.5px;color:var(--sand);opacity:.8}
+.sc p{color:var(--soft);font-size:15.5px}
+.sc .tg{margin-top:auto;padding-top:10px;font-size:13.5px;color:var(--pine);font-weight:700}
 .sectors{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;align-items:center}
 .sectors b{margin-right:8px;font-size:15px}
-.sectors span{padding:10px 18px;border:1px solid rgba(232,220,194,.28);border-radius:99px;font-size:15px;white-space:nowrap}
+.sectors span{padding:10px 18px;background:#fff;border:1px solid var(--rule);border-radius:99px;font-size:15px;white-space:nowrap}
 @media(max-width:960px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -165,9 +180,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .plist{display:grid;gap:clamp(56px,7vw,96px);margin-top:56px}
 .pr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .pr:nth-child(even) .shot{order:2}
-.shot{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--rule);box-shadow:0 30px 60px -30px rgba(13,21,19,.45)}
+.shot{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--rule);box-shadow:0 12px 24px -16px rgba(13,21,19,.35)}
 .shot .bar{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--rule)}
 .shot .bar i{width:10px;height:10px;border-radius:50%;background:var(--rule)}
+.shot video{display:block;width:100%;aspect-ratio:16/9;background:#0f1b17}
 .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .pk{font-size:14px;font-weight:700;color:var(--sig)}
 .pr h3{font-size:clamp(26px,2.8vw,34px);margin-top:8px}
@@ -180,26 +196,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section class="band" id="projects">
   <div class="wrap">
     <h2>Selected projects</h2>
-    <p class="lead">Every case is live. Open the geoportal and explore the data yourself.</p>
+    <p class="lead">Explore our live geoportals and watch the demos.</p>
     <div class="plist" id="plist"></div>
   </div>
 </section>
 
 <style>
-.gal{background:var(--card);border-block:1px solid var(--rule)}
+.gal{background:var(--alt);border-block:1px solid var(--rule)}
 .mg{columns:3 280px;column-gap:20px;margin-top:44px}
-.mc{break-inside:avoid;margin:0 0 20px;display:block;width:100%;padding:10px 10px 16px;border:1px solid var(--rule);background:var(--bg);text-align:left;cursor:zoom-in;font:inherit;color:inherit;border-radius:16px;overflow:hidden;position:relative}
-.mc img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;transition:transform .5s}
+.mc{break-inside:avoid;margin:0 0 20px;display:block;width:100%;padding:10px 10px 16px;border:1px solid var(--rule);background:#fff;text-align:left;cursor:zoom-in;font:inherit;color:inherit;border-radius:16px;overflow:hidden;position:relative}
+.mc img{display:block;width:100%;height:auto;background:#fff;border-radius:10px;}
 .mc:hover{border-color:var(--sig)}
 .mc .cap{display:block;padding:14px 6px 0}
 .mc b{display:block;font-size:16.5px;line-height:1.3}
 .mc .cap span{font-size:14px;color:var(--soft)}
-dialog{width:min(96vw,1100px);max-height:94vh;padding:0;border:0;border-radius:18px;background:var(--night);color:#f3efe4}
+dialog{width:min(96vw,1100px);max-height:94vh;padding:0;border:0;border-radius:18px;background:#fff;color:var(--ink)}
 dialog::backdrop{background:rgba(6,10,9,.86)}
 dialog img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#fff}
 .lbb{display:flex;align-items:center;gap:10px;padding:14px 16px;flex-wrap:wrap}
 .lbb p{flex:1;min-width:180px;font-size:15px}
-.lbb button{min-height:44px;min-width:44px;border:1.5px solid rgba(232,220,194,.4);background:transparent;color:inherit;border-radius:99px;font:700 15px Manrope,sans-serif;padding:0 16px;cursor:pointer}
+.lbb button{min-height:44px;min-width:44px;border:1.5px solid var(--rule);background:transparent;color:inherit;border-radius:99px;font:700 15px Manrope,sans-serif;padding:0 16px;cursor:pointer}
 </style>
 <section class="band gal" id="maps">
   <div class="wrap">
@@ -215,7 +231,7 @@ dialog img{display:block;width:100%;max-height:78vh;object-fit:contain;backgroun
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:52px;counter-reset:s}
-.st{position:relative;padding:28px 24px;border-radius:20px;background:var(--card);border:1px solid var(--rule)}
+.st{position:relative;padding:28px 24px;border-radius:20px;background:var(--alt)}
 .st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--pine);color:#fff;font-weight:800;margin-bottom:18px}
 .st p{color:var(--soft);margin-top:10px;font-size:15.5px}
 @media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -235,30 +251,58 @@ dialog img{display:block;width:100%;max-height:78vh;object-fit:contain;backgroun
 </section>
 
 <style>
-.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px}
-.tm{text-align:center}
-.tm img{width:min(100%,200px);aspect-ratio:1;object-fit:cover;border-radius:50%;background:var(--card);box-shadow:0 0 0 6px var(--card),0 0 0 7px var(--rule);margin:8px auto 18px;display:block}
-.tm b{display:block;font-size:17px}
-.tm span{font-size:14.5px;color:var(--soft)}
-@media(max-width:860px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:560px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.thead{text-align:center;max-width:720px;margin:0 auto}
+.thead .lead{margin:14px auto 0}
+.tc{background:#fff;border:1px solid var(--rule);border-radius:20px;box-shadow:0 14px 30px -24px rgba(15,27,23,.35);display:flex;flex-direction:column;text-align:left;transition:transform .25s,box-shadow .25s}
+.tc:hover{transform:translateY(-3px);box-shadow:0 22px 36px -24px rgba(15,27,23,.45)}
+.tc img{border-radius:50%;object-fit:cover;background:var(--alt);box-shadow:0 0 0 3px #fff,0 0 0 4px var(--rule)}
+.tc b{display:block;color:var(--ink)}
+.tc .role{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sig);margin-top:4px}
+.tc p{color:var(--soft);font-size:14.5px;line-height:1.6;margin-top:14px}
+.tc .tf{min-height:45px;margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:#93a19b;text-transform:uppercase;letter-spacing:.06em}
+.tc .tf a{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;color:#7d8b85}
+.tc .tf a:hover{background:var(--alt);color:var(--sig)}
+.tc .tf svg{width:18px;height:18px}
+.tlead{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:48px}
+.tlead .tc{padding:26px 22px 18px}
+.tlead .tc img{width:72px;height:72px}
+.tlead .tc b{font-size:19px;font-weight:800;margin-top:20px}
+.tlead .tc .tf{margin-top:auto}
+.tlead .tc p{margin-bottom:16px}
+.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:22px}
+.tgrid .tc{padding:20px 18px 14px;cursor:pointer;font:inherit;border-style:solid}
+.tgrid .tc img{width:52px;height:52px}
+.tgrid .tc b{font-size:16px;font-weight:800;margin-top:16px}
+.tgrid .tc .role{font-size:11.5px;color:var(--soft)}
+.tgrid .tc .tf{margin-top:16px}
+#tdlg{width:min(94vw,520px)}
+.tdbody{padding:28px 28px 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.tdbody img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.tdbody b{display:block;font-size:20px;font-weight:800}
+.tdbody .role{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sig);margin-top:4px}
+.tdbody p{color:var(--soft);margin-top:12px}
+.tdbody a{display:inline-block;margin-top:12px;font-weight:700;color:var(--sig)}
+@media(max-width:1100px){.tlead{grid-template-columns:repeat(3,minmax(0,1fr))}.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.tlead,.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.tlead{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="team" style="padding-top:0">
+<section class="band" id="team" style="background:var(--alt);border-top:1px solid var(--rule)">
   <div class="wrap">
-    <h2>The people behind the maps</h2>
-    <p class="lead">GIS analysts, developers and designers working together from Islamabad.</p>
+    <div class="thead"><h2>Meet the team</h2><p class="lead">A cohesive team combining expertise in GIS workflows, Earth Engine analysis and custom application engineering.</p></div>
+    <div class="tlead" id="tlead"></div>
     <div class="tgrid" id="tgrid"></div>
   </div>
+  <dialog id="tdlg" aria-label="Team member"><div class="tdbody" id="tdbody"></div><div class="lbb" style="justify-content:flex-end"><button id="tdx" type="button">Close</button></div></dialog>
 </section>
 
 <style>
-.ct{background:var(--night);color:#f3efe4;position:relative;overflow:hidden}
-.ct .lead{color:rgba(243,239,228,.75)}
+.ct{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.ct .lead{color:rgba(255,255,255,.8)}
 .cg{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:start;position:relative}
 .ci{display:grid;gap:20px;margin-top:34px}
-.ci small{display:block;font-size:13.5px;color:rgba(243,239,228,.6)}
+.ci small{display:block;font-size:13.5px;color:rgba(255,255,255,.7)}
 .ci a,.ci strong{font-size:19px;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
-form{background:#f5f2ea;color:#121a17;border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form{background:#fff;color:#121a17;border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label{display:grid;gap:6px;font-size:14.5px;font-weight:700}
 .full{grid-column:1/-1}
 input,select,textarea{font:16px Manrope,system-ui,sans-serif;padding:12px 14px;border:1.5px solid #ddd6c6;border-radius:12px;background:#fff;color:#121a17;min-height:48px;width:100%}
@@ -307,7 +351,7 @@ footer{background:#0a100e;color:#f3efe4;padding:48px max(5vw,16px) 28px}
   <div class="wrap">
     <div class="fw">
       <div><a class="brand" href="#home" style="color:inherit"><img src="images/logo.png" alt="" style="width:44px;height:44px;border-radius:50%;background:#fff">The Map Ventures</a><p>Professional GIS and remote sensing services for clients in Pakistan and worldwide.</p></div>
-      <nav aria-label="Footer"><a href="#about">About</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#maps">Map gallery</a><a href="#process">Process</a><a href="#team">Team</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/the-map-ventures">LinkedIn</a></nav>
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#maps">Map gallery</a><a href="#process">Process</a><a href="#team">Team</a><a href="blog.html">Blog</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/the-map-ventures">LinkedIn</a></nav>
     </div>
     <div class="fb"><span>© <span id="yr">2026</span> The Map Ventures. All rights reserved.</span><span>Islamabad · 33.6844° N, 73.0479° E</span></div>
   </div>
@@ -316,8 +360,6 @@ footer{background:#0a100e;color:#f3efe4;padding:48px max(5vw,16px) 28px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const tools=["ArcGIS Pro","QGIS","Google Earth Engine","PostGIS","Python","Mapbox GL JS","Leaflet","React and Next.js","Sentinel-2","Landsat","SRTM DEM","D3.js"];
-$('track').innerHTML=[...tools,...tools].map(t=>`<span>${t}</span>`).join('');
 
 const svcs=[
  ["Bespoke map design","Cartographic styling, vector layouts and print-ready output in PDF and SVG.","ArcGIS Pro · QGIS","M6 30l10-4 12 4 10-4V10l-10 4-12-4-10 4z M16 6v20 M28 10v20"],
@@ -327,16 +369,16 @@ const svcs=[
  ["Spatial data analysis","Suitability, proximity, hotspot and multi-criteria analysis that answers where and why.","Python · Pandas · ArcPy","M8 36l9-14 8 8 11-20 M8 8v28h30"],
  ["Satellite imagery processing","Landsat and Sentinel preprocessing, NDVI and NDWI indices and change detection.","Earth Engine · Sentinel","M10 22l8-8 8 8-8 8z M26 14l8-8 M30 22c4 0 6-2 6-6 M14 30c0 4 2 6 6 6"]
 ];
-$('sgrid').innerHTML=svcs.map(s=>`<div class="sc"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s[3]}" fill="none" stroke="#ff6a3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${s[0]}</h3><p>${s[1]}</p><span class="tg">${s[2]}</span></div>`).join('');
+$('sgrid').innerHTML=svcs.map(s=>`<div class="sc"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="${s[3]}" fill="none" stroke="#1d5c4d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${s[0]}</h3><p>${s[1]}</p><span class="tg">${s[2]}</span></div>`).join('');
 $('sectors').innerHTML+=["Real estate","Environment","Disaster management","Urban planning","Agriculture","Social impact"].map(s=>`<span>${s}</span>`).join('');
 
 const projs=[
  {id:"landslides",t:"Factors affecting landslides",k:"Spatial analysis",d:"Multi-criteria analysis of slope susceptibility and elevation risk in the Balakot valley, combining SRTM DEM, slope and fault buffers.",tags:["ArcGIS Pro","Earth Engine","Python","QGIS"],url:"https://themapventures.github.io/Gee_Projects/Landslide.html",cta:"Open the geoportal"},
  {id:"domestic-violence",t:"Domestic violence heatmap, Pakistan",k:"Geospatial intelligence",d:"District-level incident density and temporal clusters, mapped with kernel density estimation to support social protection work.",tags:["PostGIS","Leaflet","React","Pandas"],url:"https://themapventures.github.io/Cases_of_Domestic_Violence_n_Terror_Attacks/cases_of_violence_against_women_heatmap_with_custom_legend.html",cta:"Open the geoportal"},
  {id:"historical-terrorism",t:"Historical terrorism dashboard",k:"Web mapping",d:"An interactive dashboard of events from 1975 to 2017, with querying, animation over time and filters.",tags:["Next.js","Mapbox GL JS","D3.js","Node.js"],url:"https://youtube.com/shorts/MUymvuqy3ls",cta:"Watch the demo video"},
- {id:"housing-portal",t:"Housing society portal",k:"Land information systems",d:"Cadastral mapping with parcel search, ownership history and inventory statistics for a housing society.",tags:["PostGIS","Leaflet","Next.js","Tailwind CSS"],url:"https://themapventures.github.io/Housing_Portal/housing_dashboard_updated.html",cta:"Open the geoportal"}
+ {id:"housing-portal",t:"Faisal Town plot finder",k:"Housing society portal",d:"A plot finder for Faisal Town Phase 1, built from the CAD master plan and covering 6,978 plots across Blocks A, B and C. The video shows plot search on satellite imagery, a virtual drone flyover, 3D house models, and simulated VR and AR previews.",tags:["Satellite imagery","CAD to GIS","3D models","VR and AR"],video:"videos/faisal-town-plot-finder.mp4",url:"#contact",cta:"Ask for a demo"}
 ];
-$('plist').innerHTML=projs.map(p=>`<article class="pr" id="${p.id}"><div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="images/projects/${p.id}.webp" alt="Screenshot of ${p.t}" loading="lazy"></div><div><span class="pk">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="${p.url}" target="_blank" rel="noopener">${p.cta} →</a></div></article>`).join('');
+$('plist').innerHTML=projs.map(p=>`<article class="pr" id="${p.id}"><div class="shot"><div class="bar"><i></i><i></i><i></i></div>${p.video?`<video controls playsinline preload="none" poster="images/projects/${p.id}.webp" aria-label="${p.t} demo video"><source src="${p.video}" type="video/mp4"></video>`:`<img src="images/projects/${p.id}.webp" alt="Screenshot of ${p.t}" loading="lazy">`}</div><div><span class="pk">${p.k}</span><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="${p.url}"${p.video?'':' target="_blank" rel="noopener"'}>${p.cta} →</a></div></article>`).join('');
 
 const maps=[
  ["balakot-agriculture","Agricultural susceptibility, Balakot","Farmland exposed to landslide and erosion risk."],
@@ -355,8 +397,26 @@ $('lbx').onclick=()=>dlg.close();$('lbp').onclick=()=>show(cur-1);$('lbn').oncli
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
-const team=[["Zubair Abdullah","Managing Director","zubair"],["Hassan Masood","Director Operations","hassan"],["Umer Safdar","Director Strategy","umer"],["Hamza Latif","GIS Consultant","hamza"],["Tayyab Raza","GIS Analyst","tayyab"],["Faizan Saeed","GIS Analyst","faizan"],["Ahmed Ayaz Tahir","UI/UX Designer","ayaz"],["Iqra Latif","HR and Admin Officer","iqra"]];
-$('tgrid').innerHTML=team.map(m=>`<div class="tm"><img src="images/team/${m[2]}.webp" alt="${m[0]}" loading="lazy"><b>${m[0]}</b><span>${m[1]}</span></div>`).join('');
+const LI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>';
+const lead=[
+ ["Zubair Abdullah","Managing Director","zubair","Spearheading enterprise GIS solutions and remote sensing initiatives with over a decade of space industry coordination.","https://www.linkedin.com/in/zubair-abdullah-84400112b/"],
+ ["Umer Safdar","Director Strategy","umer","Aligning spatial intelligence insights with corporate strategy and municipal growth initiatives.","https://www.linkedin.com/in/umer-safdar-3b4896112/"],
+ ["Hassan Masood","Director Operations","hassan","Directing operational GIS pipelines and ensuring seamless cartographic product delivery.","https://www.linkedin.com/in/hassan-m-454622206"],
+ ["Asad","GIS Consultant","asad","Delivering GIS analysis, mapping and spatial data solutions for client projects.",""],
+ ["Hayat Ullah Abid","GIS Consultant","hayat","Delivering GIS analysis, mapping and spatial data solutions for client projects.",""]];
+const team=[
+ ["Hamza Latif","GIS Consultant","hamza","Specializing in spatial modeling, satellite image processing and remote sensing analysis with QGIS and Google Earth Engine.","https://www.linkedin.com/in/muhamad-hamza-latif-412932232/"],
+ ["Tayyab Raza","GIS Analyst","tayyab","Focused on cadastral mapping, network analysis and cartographic visualization for infrastructure projects.","https://www.linkedin.com/in/mian-tayyab-raza-4a23b3187/"],
+ ["Faizan Saeed","GIS Analyst","faizan","Expert in spatial database queries, demographic heatmapping and automating GIS pipelines using Python.","https://www.linkedin.com/in/faizan-saeed-734211177/"],
+ ["Iqra Latif","HR and Admin Officer","iqra","Directing human resource operations, administrative logistics and personnel alignment to ensure smooth geospatial project delivery.","https://www.linkedin.com/in/iqra123iqra"],
+ ["Ahmed Ayaz Tahir","UI/UX Designer","ayaz","Designing interactive map dashboards, client portals and visually rich user interfaces for spatial analytical platforms.","https://www.linkedin.com/in/ahmed-ayaz-tahir/"]];
+const li=m=>m[4]?`<a href="${m[4]}" target="_blank" rel="noopener" aria-label="${m[0]} on LinkedIn" onclick="event.stopPropagation()">${LI}</a>`:'';
+$('tlead').innerHTML=lead.map(m=>`<article class="tc"><img src="images/team/${m[2]}.webp" alt="${m[0]}" loading="lazy"><b>${m[0]}</b><span class="role">${m[1]}</span><p>${m[3]}</p><div class="tf"><span>The Map Ventures</span>${li(m)}</div></article>`).join('');
+$('tgrid').innerHTML=team.map((m,i)=>`<button class="tc" type="button" data-i="${i}"><img src="images/team/${m[2]}.webp" alt="${m[0]}" loading="lazy"><b>${m[0]}</b><span class="role">${m[1]}</span><span class="tf" style="width:100%"><span>Specialist</span>${li(m)}</span></button>`).join('');
+const td=$('tdlg');
+$('tgrid').addEventListener('click',e=>{const c=e.target.closest('.tc');if(!c)return;const m=team[+c.dataset.i];
+  $('tdbody').innerHTML=`<img src="${c.querySelector('img').src}" alt="${m[0]}"><div><b>${m[0]}</b><span class="role">${m[1]}</span><p>${m[3]}</p>${m[4]?`<a href="${m[4]}" target="_blank" rel="noopener">View LinkedIn profile →</a>`:''}</div>`;td.showModal()});
+$('tdx').onclick=()=>td.close();td.addEventListener('click',e=>{if(e.target===td)td.close()});
 
 $('sv').innerHTML='<option value="">Choose a service</option>'+["Bespoke map creation and design","Interactive dashboards and web maps","Spatial database development","GIS web and mobile applications","Full stack web development","API and database integrations","Spatial data analysis","Satellite imagery processing"].map(s=>`<option>${s}</option>`).join('');
 $('cf').addEventListener('submit',e=>{
@@ -370,25 +430,32 @@ $('yr').textContent=new Date().getFullYear();
 
 const top=$('top');const onS=()=>top.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
 
-const cv=$('terrain'),cx=cv.getContext('2d'),pk=$('peak');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,t0=0;
-const hgt=(x,z,t)=>{const a=Math.exp(-(((x-.62)/.16)**2)-(((z-.45)/.22)**2))*1.0,b=Math.exp(-(((x-.85)/.12)**2)-(((z-.3)/.2)**2))*.7,c=Math.exp(-(((x-.3)/.2)**2)-(((z-.6)/.25)**2))*.45;
-  return a+b+c+.08*Math.sin(x*23+z*7+t)*Math.sin(x*11-z*13)+.05*Math.sin(x*41+t*.7)*Math.cos(z*29)};
-const size=()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};
-const frame=ts=>{
-  const t=still?0:(ts||0)/6000;cx.fillStyle='#0d1513';cx.fillRect(0,0,W,H);
-  const N=W<700?34:52,top0=H*.16,span=H*.72,amp=H*(W<700?.22:.3),steps=Math.max(80,Math.round(W/8));
-  let px=0,py=0,best=-1;
-  for(let i=0;i<N;i++){const z=i/(N-1),y0=top0+z*span,a=.25+.75*z;
-    cx.beginPath();cx.moveTo(0,H);
-    for(let k=0;k<=steps;k++){const x=k/steps,h=hgt(x,z,t),y=y0-h*amp*(.55+.45*z);cx.lineTo(x*W,y);
-      if(Math.abs(z-.45)<.5/N*1.2&&h>best&&x>.45&&x<.8){best=h;px=x*W;py=y}}
-    cx.lineTo(W,H);cx.closePath();cx.fillStyle='#0d1513';cx.fill();
-    cx.strokeStyle=i===Math.round(.45*(N-1))?'rgba(255,106,61,.9)':`rgba(232,220,194,${a*.55})`;cx.lineWidth=i===Math.round(.45*(N-1))?1.8:1;cx.stroke()}
-  if(best>0){pk.style.left=(px-6)+'px';pk.style.top=(py-6)+'px'}
-  if(!still)requestAnimationFrame(frame)};
-const ro=new ResizeObserver(()=>{size();if(still)frame(0)});ro.observe(cv);size();requestAnimationFrame(frame);
+
+{const st=document.querySelector('.stack'),ov=$('ov'),sat=st.querySelector('.sat');
+const place=()=>{const S=st.getBoundingClientRect();if(!S.width)return;
+  const R=c=>{const r=st.querySelector('.layer.'+c).getBoundingClientRect();return{x:r.left-S.left,y:r.top-S.top,w:r.width,h:r.height}};
+  const t=R('l3');
+  const sw=sat.getBoundingClientRect().width,sh=sw*498/520;
+  const dr=st.querySelector('.drone'),dw=dr.getBoundingClientRect().width,dh=dw*261/560;
+  let sx=S.width-sw*.96,sy=Math.max(-sh*.08,t.y-sh*.85);
+  sat.style.left=sx+'px';sat.style.top=sy+'px';
+  const lx=sx+sw*.46,ly=sy+sh*.6;
+  const f=[...st.querySelectorAll('.l3 .cn')].map(e=>{const r=e.getBoundingClientRect();return[r.left-S.left,r.top-S.top]});
+  const cx=f.reduce((s,p)=>s+p[0],0)/4,cy=f.reduce((s,p)=>s+p[1],0)/4;
+  const P=[[lx,ly],...f].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[],up=[];for(const p of P){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(const p of P.slice().reverse()){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  const hull=lo.slice(0,-1).concat(up.slice(0,-1));
+  ov.setAttribute('viewBox',`0 0 ${S.width} ${S.height}`);
+  const dx=Math.max(0,sx-dw*1.12),dy=Math.max(0,sy+sh*.1);dr.style.left=dx+'px';dr.style.top=dy+'px';
+  
+  ov.innerHTML=`<defs><linearGradient id="bm" gradientUnits="userSpaceOnUse" x1="${lx}" y1="${ly}" x2="${cx}" y2="${cy}"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".75" stop-color="#d9f2ff" stop-opacity=".12"/><stop offset="1" stop-color="#d9f2ff" stop-opacity="0"/></linearGradient></defs>
+   <polygon points="${hull.join(' ')}" fill="url(#bm)"/>
+   <polygon points="${f.join(' ')}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.6" stroke-dasharray="6 5"/>
+`;
+};
+const rs=new ResizeObserver(place);rs.observe(st);addEventListener('load',place);place();}
+
 }
 </script>
 </body>
